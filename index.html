@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة طيبة الذكية | الإصدار النهائي للمسابقة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a; --accent: #38bdf8; --success: #22c55e;
+            --medical: #ef4444; --employee: #8b5cf6; --student: #fbbf24; --glass: rgba(255, 255, 255, 0.05);
+        }
+        body { font-family: 'Cairo', sans-serif; margin: 0; background: var(--primary); color: white; overflow-x: hidden; }
+
+        /* شاشة الدخول - تم تحسينها لتعمل فوراً */
+        #loginPage { 
+            height: 100vh; width: 100%; display: flex; justify-content: center; align-items: center; 
+            background: radial-gradient(circle at center, #1e293b, #0f172a); 
+            position: fixed; top: 0; left: 0; z-index: 9999; opacity: 1; transition: 0.6s ease;
+        }
+
+        .login-card { 
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(25px); padding: 40px; 
+            border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); width: 350px; text-align: center; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .input-box input { 
+            width: 100%; padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); 
+            background: rgba(0,0,0,0.2); color: white; font-family: 'Cairo'; text-align: center; font-size: 16px; outline: none;
+        }
+
+        /* المنصة الرئيسية */
+        #mainPlatform { display: none; opacity: 0; transition: 1s; padding-bottom: 50px; }
+
+        nav { padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--accent); }
+        .stats-strip { display: flex; justify-content: space-around; background: var(--accent); color: var(--primary); padding: 8px; font-weight: bold; font-size: 12px; }
+
+        .wallet-card { background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid var(--success); padding: 20px; border-radius: 20px; display: flex; justify-content: space-between; margin: 20px 5%; }
+        .main-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 0 5%; }
+        
+        .card { background: var(--glass); border: 1px solid rgba(255,255,255,0.1); padding: 20px; border-radius: 20px; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+
+        .btn { background: var(--accent); color: var(--primary); border: none; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold; width: 100%; font-family: 'Cairo'; font-size: 16px; margin-top: 10px; }
+        .btn-red { background: var(--medical); color: white; }
+        .btn-purple { background: var(--employee); color: white; }
+        .btn-gold { background: var(--student); color: black; }
+
+        .tag { background: rgba(255,255,255,0.07); padding: 5px 10px; border-radius: 5px; font-size: 11px; margin: 2px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <div id="loginPage">
+        <div class="login-card">
+            <i class="fas fa-city fa-4x" style="color: var(--accent); margin-bottom: 20px;"></i>
+            <h2 style="margin-bottom: 10px;">طيبة الذكية</h2>
+            <p style="color: #cbd5e1; font-size: 14px; margin-bottom: 25px;">أهلاً بك في منصة مدينة المستقبل</p>
+            <div class="input-box">
+                <input type="text" id="userInput" placeholder="اكتب اسمك هنا" autocomplete="off">
+            </div>
+            <button class="btn" id="loginBtn" onclick="forceLogin()">دخول النظام</button>
+        </div>
+    </div>
+
+    <div id="mainPlatform">
+        <nav>
+            <div style="font-weight: 900; font-size: 24px;">THEBES <span style="color: var(--accent);">SMART</span></div>
+            <div style="font-size: 14px; background: gold; color: black; padding: 5px 15px; border-radius: 50px; font-weight: bold;">⭐ مواطن ذهبي</div>
+        </nav>
+
+        <div class="stats-strip">
+            <span><i class="fas fa-users"></i> السكان: 45,231</span>
+            <span><i class="fas fa-bed"></i> الطلاب المغتربين: 8,400</span>
+            <span><i class="fas fa-heartbeat"></i> رعاية الأورمان: مفعل</span>
+        </div>
+
+        <div class="wallet-card">
+            <div>
+                <span style="display: block; font-size: 12px; opacity: 0.7;">نقاط الالتزام</span>
+                <span id="pts" style="font-size: 24px; font-weight: bold;">🪙 2,850</span>
+            </div>
+            <div style="text-align: left;">
+                <span style="display: block; font-size: 12px; opacity: 0.7;">رصيد الكاش (EGP)</span>
+                <span id="cash" style="font-size: 24px; font-weight: bold; color: var(--success);">285.00</span>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <h3><i class="fas fa-car" style="color: var(--success);"></i> المرور والالتزام</h3>
+                <p style="font-size: 13px;">تم تحويل التزامك المروري اليوم إلى رصيد نقدي.</p>
+                <button class="btn" onclick="addPoints(100)">استلام مكافأة اليوم (+10 ج)</button>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--medical);">
+                <h3><i class="fas fa-hospital" style="color: var(--medical);"></i> شفاء الأورمان</h3>
+                <button class="btn btn-red" onclick="alert('جاري البحث عن غرف استضافة للمرضى المغتربين...')">إقامة المرضى المغتربين</button>
+                <div style="margin-top:10px;">
+                    <span class="tag">ملف طبي</span> <span class="tag">صيدلية ذكية</span>
+                </div>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--student);">
+                <h3><i class="fas fa-graduation-cap" style="color: var(--student);"></i> الطلاب والمغتربين</h3>
+                <button class="btn btn-gold" onclick="alert('جاري عرض أماكن السكن الطلابي المتاحة...')">ركن سكن المغتربين</button>
+                <button class="btn btn-gold" style="background:none; border:1px solid var(--student); color:var(--student); margin-top:5px;">نتائج الكليات</button>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--employee);">
+                <h3><i class="fas fa-user-tie" style="color: var(--employee);"></i> بوابة الموظفين</h3>
+                <button class="btn btn-purple" onclick="alert('جاري تحميل مفردات الراتب...')">بيان الراتب الرقمي</button>
+                <div style="margin-top:10px;">
+                    <span class="tag">طلبات إجازة</span> <span class="tag">تصاريح دخول</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-lightbulb" style="color: var(--accent);"></i> منتدى تطوير المدينة</h3>
+                <input type="text" id="ideaText" placeholder="اقترح حلاً للمدينة..." style="width:100%; padding:8px; border-radius:5px; border:none; margin-bottom:5px;">
+                <button class="btn btn-outline" style="background:none; border:1px solid var(--accent); color:var(--accent);" onclick="postIdea()">نشر الفكرة</button>
+                <div id="ideas" style="font-size:12px; margin-top:10px; color:#94a3b8;">• تفعيل التاكسي الكهربائي</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-bullhorn" style="color: #ef4444;"></i> بلاغ فوري للجهاز</h3>
+                <button class="btn" style="background:#ef4444; color:white;" onclick="alert('تم تحديد موقعك وسيتم التواصل معك من قبل جهاز المدينة')">إبلاغ عن عطل/مشكلة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة الدخول "المحصنة"
+        function forceLogin() {
+            var name = document.getElementById('userInput').value;
+            
+            if (name.trim() === "") {
+                alert("من فضلك اكتب اسمك أولاً");
+                return;
+            }
+
+            // إخفاء صفحة الدخول فوراً
+            var lp = document.getElementById('loginPage');
+            var mp = document.getElementById('mainPlatform');
+
+            lp.style.opacity = "0";
+            setTimeout(function() {
+                lp.style.display = "none";
+                mp.style.display = "block";
+                setTimeout(function() {
+                    mp.style.opacity = "1";
+                }, 50);
+            }, 500);
+        }
+
+        // تشغيل الدخول بـ Enter
+        document.getElementById('userInput').onkeypress = function(e) {
+            if (e.keyCode === 13) {
+                forceLogin();
+            }
+        };
+
+        // نظام النقاط
+        var ptsVal = 2850;
+        var cashVal = 285.00;
+        function addPoints(amt) {
+            ptsVal += amt;
+            cashVal += (amt / 10);
+            document.getElementById('pts').innerHTML = "🪙 " + ptsVal;
+            document.getElementById('cash').innerHTML = cashVal.toFixed(2);
+            alert("تمت إضافة المكافأة لمحفظتك!");
+        }
+
+        function postIdea() {
+            var val = document.getElementById('ideaText').value;
+            if(!val) return;
+            document.getElementById('ideas').innerHTML = "• " + val + "<br>" + document.getElementById('ideas').innerHTML;
+            document.getElementById('ideaText').value = "";
+            alert("شكراً لمشاركتك!");
+        }
+    </script>
+</body>
+</html>
